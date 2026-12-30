@@ -1,1 +1,1444 @@
-PLACEHOLDER_WILL_REPLACE
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nerve Recovery Map | Hand sensation documentation</title>
+<meta name="description" content="Prototype documentation aid for hand sensation after nerve repair. Not a medical device. Fictional data only.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0b1f33;
+  --navy-2: #132a45;
+  --teal: #0d9488;
+  --teal-light: #14b8a6;
+  --teal-pale: #ccfbf1;
+  --ink: #0f172a;
+  --mut: #64748b;
+  --line: #e2e8f0;
+  --panel: #ffffff;
+  --bg: #f1f5f9;
+  --am: #f59e0b;
+  --rd: #ef4444;
+  --gr: #10b981;
+  --warn: #fef3c7;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --navy: #0a1628;
+  --navy-2: #0f1e33;
+  --teal: #2dd4bf;
+  --teal-light: #5eead4;
+  --teal-pale: #134e4a;
+  --ink: #e2e8f0;
+  --mut: #94a3b8;
+  --line: #1e3a5f;
+  --panel: #0f1e33;
+  --bg: #07101c;
+  --am: #fbbf24;
+  --rd: #f87171;
+  --gr: #34d399;
+  --warn: #422006;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font: 15px/1.6 "IBM Plex Sans", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  min-height: 100vh;
+}
+[dir="rtl"] body, body[dir="rtl"] { font-family: "Noto Sans Arabic", "IBM Plex Sans", Tahoma, sans-serif; }
+h1,h2,h3 { font-family: "IBM Plex Serif", Georgia, serif; font-weight: 600; margin: 0 0 .4em; line-height: 1.25; }
+h1 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1.05rem; }
+button, input, select { font: inherit; }
+button {
+  cursor: pointer;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 9px 16px;
+  font-weight: 500;
+  transition: background .15s, border-color .15s, box-shadow .15s;
+}
+button:hover { border-color: var(--teal); }
+button.p {
+  background: linear-gradient(135deg, var(--teal), #0f766e);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(13,148,136,.28);
+}
+button.p:hover { filter: brightness(1.05); }
+button.d { border-color: var(--rd); color: var(--rd); background: transparent; }
+button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid var(--am);
+  outline-offset: 2px;
+}
+button:disabled { opacity: .5; cursor: not-allowed; }
+input, select {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--ink);
+}
+label { display: block; font-size: .8rem; color: var(--mut); margin-bottom: 4px; font-weight: 500; }
+.wrap { max-width: 1140px; margin: 0 auto; padding: 0 18px; }
+nav {
+  border-bottom: 1px solid var(--line);
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+[data-theme="dark"] nav { background: rgba(11,31,51,.92); }
+nav .wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "IBM Plex Serif", serif;
+  font-weight: 600;
+  margin-inline-end: auto;
+  color: var(--navy);
+  font-size: 1.05rem;
+}
+[data-theme="dark"] .brand { color: var(--teal-light); }
+nav button {
+  border: 0;
+  background: none;
+  padding: 8px 4px;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: var(--mut);
+}
+nav button.on { color: var(--teal); border-color: var(--teal); font-weight: 600; }
+.strip {
+  background: linear-gradient(90deg, #0f766e, #0b1f33);
+  color: #ecfdf5;
+  font-size: .84rem;
+  padding: 8px 0;
+  text-align: center;
+}
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(145deg, #0b1f33 0%, #134e4a 55%, #0f766e 100%);
+  color: #f0fdfa;
+}
+.hero .wrap {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 32px;
+  align-items: center;
+  padding-top: 44px;
+  padding-bottom: 44px;
+}
+.hero p { color: #a7f3d0; max-width: 52ch; opacity: .95; }
+.hero .muted { color: #99f6e4; }
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+  margin: 14px 0;
+  box-shadow: 0 1px 3px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.06);
+}
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.tile {
+  border-inline-start: 4px solid var(--teal);
+  padding: 4px 0 4px 14px;
+}
+.tile b {
+  font-family: "IBM Plex Serif", serif;
+  font-size: 1.55rem;
+  display: block;
+  color: var(--teal);
+}
+.tile span { font-size: .8rem; color: var(--mut); }
+.steps { counter-reset: s; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.steps li {
+  counter-increment: s;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 14px 14px 52px;
+  position: relative;
+}
+.steps li:before {
+  content: counter(s);
+  position: absolute;
+  inset-inline-start: 14px;
+  top: 12px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal), #0f766e);
+  color: #fff;
+  text-align: center;
+  line-height: 28px;
+  font-weight: 600;
+  font-size: .9rem;
+}
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.f { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 99px;
+  font-size: .78rem;
+  border: 1px solid var(--line);
+  color: var(--mut);
+}
+.pill.late { border-color: var(--rd); color: var(--rd); background: #fef2f2; }
+.pill.now { border-color: var(--am); color: #b45309; background: var(--warn); }
+table { border-collapse: collapse; width: 100%; }
+td, th { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: start; font-size: .9rem; }
+th { color: var(--mut); font-weight: 500; }
+.exam {
+  display: grid;
+  grid-template-columns: 1.25fr .75fr;
+  gap: 16px;
+}
+@media (max-width: 860px) {
+  .hero .wrap, .exam { grid-template-columns: 1fr; }
+}
+.cam-box {
+  position: relative;
+  background: #0b1f33;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  border: 1px solid var(--line);
+}
+.cam-box video, .cam-box canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cam-box canvas { pointer-events: none; }
+.cam-status {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(11,31,51,.92));
+  color: #ecfdf5;
+  padding: 28px 14px 12px;
+  font-size: .88rem;
+  z-index: 2;
+}
+.hand-badge {
+  position: absolute;
+  top: 10px;
+  inset-inline-start: 10px;
+  background: rgba(13,148,136,.9);
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: .8rem;
+  font-weight: 600;
+  z-index: 2;
+  display: none;
+}
+.hand-badge.show { display: block; }
+.lv { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+.lv button {
+  flex: 1;
+  min-width: 110px;
+  padding: 12px 8px;
+  font-weight: 600;
+  border-radius: 10px;
+}
+.lv .l0 { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+.lv .l1 { background: #fffbeb; border-color: #fde68a; color: #b45309; }
+.lv .l2 { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 11px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  font-size: .82rem;
+  cursor: pointer;
+  user-select: none;
+}
+.chip.on { background: var(--teal-pale); border-color: var(--teal); color: var(--teal); font-weight: 600; }
+.cl { max-height: 220px; overflow: auto; margin-top: 8px; }
+.cl > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: .88rem;
+}
+.cl > div:hover { background: var(--bg); }
+.cl > div.cur { background: var(--teal-pale); font-weight: 600; }
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(0,0,0,.08);
+}
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--navy);
+  color: #fff;
+  padding: 11px 18px;
+  border-radius: 10px;
+  z-index: 50;
+  font-weight: 500;
+  box-shadow: 0 8px 28px rgba(0,0,0,.25);
+  max-width: 90vw;
+}
+.muted { color: var(--mut); font-size: .9rem; }
+.disclaimer {
+  background: var(--warn);
+  border: 1px solid #f59e0b;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: .88rem;
+  color: #78350f;
+  margin: 12px 0;
+}
+[data-theme="dark"] .disclaimer { color: #fde68a; }
+footer {
+  margin-top: 40px;
+  padding: 24px 0 40px;
+  border-top: 1px solid var(--line);
+  color: var(--mut);
+  font-size: .85rem;
+}
+.lang-btn, .theme-btn {
+  font-size: .8rem;
+  padding: 6px 10px;
+  min-height: 0;
+}
+.progress-bar {
+  height: 6px;
+  background: var(--line);
+  border-radius: 99px;
+  overflow: hidden;
+  margin: 8px 0 4px;
+}
+.progress-bar > i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal), var(--teal-light));
+  border-radius: 99px;
+  transition: width .3s ease;
+}
+.site-map {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.site-map span {
+  font-size: .75rem;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--mut);
+}
+.site-map span.done { background: var(--teal-pale); border-color: var(--teal); color: var(--teal); }
+.site-map span.cur { background: #0f766e; color: #fff; border-color: #0f766e; font-weight: 600; }
+@media print {
+  nav, .noprint, .strip, .cam-box, button { display: none !important; }
+  body { background: #fff; color: #000; }
+  .card { box-shadow: none; border: 1px solid #ccc; }
+}
+</style>
+</head>
+<body>
+<div class="strip noprint" id="strip">Prototype documentation tool only · Not a medical device · Not diagnostic · Fictional patient data</div>
+<nav class="noprint">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+        <circle cx="7" cy="8" r="3" fill="#14b8a6"/>
+        <circle cx="21" cy="7" r="3" fill="#f59e0b"/>
+        <circle cx="14" cy="21" r="3" fill="#10b981"/>
+        <path d="M7 8L21 7M7 8L14 21M21 7L14 21" stroke="#64748b" stroke-width="1.2" fill="none"/>
+      </svg>
+      <span id="brand-text">Nerve Recovery Map</span>
+    </div>
+    <button data-go="home" class="on" id="nav-home">Home</button>
+    <button data-go="list" id="nav-list">Patients</button>
+    <button class="lang-btn" id="lang-toggle" title="Language">AR | EN</button>
+    <button class="theme-btn" id="theme-toggle" title="Theme">◐</button>
+  </div>
+</nav>
+<main id="app"></main>
+<footer>
+  <div class="wrap">
+    <p><strong>Nerve Recovery Map</strong> — YouthX 2027 prototype. Students of Sulaiman Al Rajhi University.</p>
+    <p>This application documents sensation findings only. It does not measure stimulus intensity, does not diagnose, and has not been clinically validated. Camera tracking assists location only; the examiner always confirms. Data stay in this browser (localStorage). Do not enter real patient identifiers without institutional approval and appropriate safeguards.</p>
+    <p class="muted">MediaPipe Hand Landmarker (Apache-2.0). Atlas mapping is a software convenience, not a validated clinical instrument.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ─── i18n (partial bilingual) ─── */
+  const I18N = {
+    en: {
+      brand: "Nerve Recovery Map",
+      home: "Home",
+      patients: "Patients",
+      strip: "Prototype documentation tool only · Not a medical device · Not diagnostic · Fictional patient data",
+      startExam: "Start guided exam",
+      camera: "Open camera",
+      stopCam: "Stop camera",
+      notFelt: "Not felt",
+      reduced: "Felt, reduced",
+      normal: "Felt normal",
+      progress: "Progress",
+      trackingReady: "Tracking ready. Place the open palm under the camera.",
+      trackingLost: "Hand not detected. Improve lighting or hold the palm steady.",
+      dwellHint: "Hold tip near suggested point for 2 seconds to propose the site.",
+      handRight: "Right hand",
+      handLeft: "Left hand",
+      confirm: "Confirm site & grade",
+      disclaimer: "Camera assists location only. Examiner confirmation is required. Stick tip is not tracked reliably by MediaPipe Hands; use index fingertip of examiner hand or select sites manually from the list.",
+      painFlag: "Pain / hypersensitivity",
+      uncertain: "Uncertain",
+      finish: "Finish review",
+      cancel: "Cancel"
+    },
+    ar: {
+      brand: "خريطة الإحساس",
+      home: "الرئيسية",
+      patients: "الملفات",
+      strip: "أداة توثيق أولية فقط · ليست جهازًا طبيًا · غير تشخيصية · بيانات وهمية",
+      startExam: "بدء الفحص الموجّه",
+      camera: "فتح الكاميرا",
+      stopCam: "إيقاف الكاميرا",
+      notFelt: "لم يُحس",
+      reduced: "أُحس بدرجة أقل",
+      normal: "طبيعي",
+      progress: "التقدم",
+      trackingReady: "التتبع جاهز. ضع راحة اليد المفتوحة تحت الكاميرا.",
+      trackingLost: "لم تُكتشف اليد. حسّن الإضاءة أو ثبّت راحة اليد.",
+      dwellHint: "ثبّت طرف الإصبع قرب النقطة المقترحة لمدة ثانيتين.",
+      handRight: "اليد اليمنى",
+      handLeft: "اليد اليسرى",
+      confirm: "تأكيد الموقع والدرجة",
+      disclaimer: "الكاميرا تساعد في تحديد الموقع فقط. التأكيد النهائي من الفاحص. طرف العود لا يُتتبع بشكل موثوق بواسطة MediaPipe Hands؛ استخدم طرف سبابة الفاحص أو اختر المواقع يدويًا من القائمة.",
+      painFlag: "ألم / فرط حساسية",
+      uncertain: "غير متأكد",
+      finish: "إنهاء المراجعة",
+      cancel: "إلغاء"
+    }
+  };
+  let lang = localStorage.getItem("nrm_lang") || "en";
+  const t = (k) => (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
+
+  /* ─── state ─── */
+  const LS = "nrm_site_v3";
+  const COL = ["#ef4444", "#f59e0b", "#10b981"];
+  const LVN = () => [t("notFelt"), t("reduced"), t("normal")];
+  let S = { pts: [], v: "home", pid: null, ex: null, q: "" };
+  try {
+    S.pts = JSON.parse(localStorage.getItem(LS) || "[]").filter((p) => !String(p.code || "").startsWith("DEMO"));
+  } catch (e) {}
+
+  const save = () => {
+    try {
+      localStorage.setItem(LS, JSON.stringify(S.pts));
+    } catch (e) {
+      toast("Browser storage unavailable. Export a backup.");
+    }
+  };
+  const today = () => new Date().toLocaleDateString("en-CA");
+  const esc = (s) =>
+    String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const uid = () => "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  const $ = (s) => document.querySelector(s);
+
+  function toast(m) {
+    const el = document.createElement("div");
+    el.className = "toast";
+    el.textContent = m;
+    document.body.append(el);
+    setTimeout(() => el.remove(), 3400);
+  }
+
+  /* ─── audio feedback (Web Audio API, no external files) ─── */
+  let audioCtx = null;
+  function ensureAudio() {
+    if (!audioCtx) {
+      try {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      } catch (e) {}
+    }
+    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  }
+  function beep(type) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.connect(g);
+    g.connect(ctx.destination);
+    const now = ctx.currentTime;
+    if (type === "detect") {
+      o.frequency.value = 880;
+      g.gain.setValueAtTime(0.12, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+      o.start(now);
+      o.stop(now + 0.13);
+    } else if (type === "confirm") {
+      o.type = "sine";
+      o.frequency.setValueAtTime(523, now);
+      o.frequency.setValueAtTime(659, now + 0.08);
+      g.gain.setValueAtTime(0.15, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+      o.start(now);
+      o.stop(now + 0.26);
+    } else if (type === "warn") {
+      o.type = "square";
+      o.frequency.value = 220;
+      g.gain.setValueAtTime(0.06, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+      o.start(now);
+      o.stop(now + 0.2);
+    }
+  }
+
+  /* ─── anatomical cells (guided points preserved) ─── */
+  const KIND = {
+    pad_r: "pad, radial half",
+    pad_u: "pad, ulnar half",
+    mid: "middle phalanx",
+    prox: "proximal phalanx"
+  };
+  const CELLS = [];
+  [["index"], ["middle"], ["ring"], ["little"]].forEach(([f]) =>
+    Object.keys(KIND).forEach((k) =>
+      CELLS.push({
+        id: f + "_" + k,
+        label: f[0].toUpperCase() + f.slice(1) + " " + KIND[k],
+        t:
+          f === "little"
+            ? "ulnar"
+            : k === "pad_u" && f === "ring"
+              ? "ulnar"
+              : k === "pad_r" && f === "ring"
+                ? "median"
+                : f === "index" || f === "middle"
+                  ? "median"
+                  : "mixed",
+        z: k.startsWith("pad") && (f === "index" || f === "little") ? "autonomous" : "overlap"
+      })
+    )
+  );
+  CELLS.push(
+    { id: "thumb_pad_r", label: "Thumb pad, radial half", t: "median", z: "overlap" },
+    { id: "thumb_pad_u", label: "Thumb pad, ulnar half", t: "median", z: "overlap" },
+    { id: "thumb_mid", label: "Thumb proximal phalanx", t: "median", z: "overlap" },
+    { id: "thenar", label: "Thenar eminence", t: "median", z: "overlap" },
+    { id: "hypo", label: "Hypothenar eminence", t: "ulnar", z: "overlap" },
+    { id: "palm_r", label: "Palm, radial part", t: "median", z: "overlap" },
+    { id: "palm_u", label: "Palm, ulnar part", t: "ulnar", z: "overlap" }
+  );
+  const CID = Object.fromEntries(CELLS.map((c) => [c.id, c]));
+  const CORE = {
+    median: [
+      "thumb_pad_r",
+      "thumb_pad_u",
+      "index_pad_r",
+      "index_pad_u",
+      "middle_pad_r",
+      "middle_pad_u",
+      "ring_pad_r",
+      "index_mid",
+      "middle_mid",
+      "palm_r",
+      "thenar"
+    ],
+    ulnar: ["little_pad_r", "little_pad_u", "ring_pad_u", "little_mid", "little_prox", "palm_u", "hypo"]
+  };
+
+  /* Static atlas for SVG diagram (approximate coordinates) */
+  const CAN = [
+    [150, 325],
+    [105, 288],
+    [78, 252],
+    [58, 218],
+    [44, 190],
+    [112, 205],
+    [107, 158],
+    [104, 126],
+    [102, 100],
+    [150, 195],
+    [152, 138],
+    [153, 104],
+    [154, 74],
+    [188, 200],
+    [195, 148],
+    [198, 116],
+    [200, 90],
+    [222, 220],
+    [236, 180],
+    [243, 155],
+    [249, 132]
+  ].map((p) => ({ x: p[0], y: p[1] }));
+
+  function atlas(L) {
+    const P = (i) => L[i];
+    const lp = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+    const av = (...a) => ({
+      x: a.reduce((s, p) => s + p.x, 0) / a.length,
+      y: a.reduce((s, p) => s + p.y, 0) / a.length
+    });
+    const pw = Math.hypot(P(5).x - P(17).x, P(5).y - P(17).y) || 1;
+    const fw = pw / 4.3;
+    const dx = (P(5).x - P(17).x) / pw;
+    const dy = (P(5).y - P(17).y) / pw;
+    const off = (p, k) => ({ x: p.x + dx * fw * k, y: p.y + dy * fw * k });
+    const o = {};
+    [
+      ["index", 5],
+      ["middle", 9],
+      ["ring", 13],
+      ["little", 17]
+    ].forEach(([f, b]) => {
+      const pad = lp(P(b + 2), P(b + 3), 0.6);
+      o[f + "_pad_r"] = off(pad, 0.3);
+      o[f + "_pad_u"] = off(pad, -0.3);
+      o[f + "_mid"] = lp(P(b + 1), P(b + 2), 0.5);
+      o[f + "_prox"] = lp(P(b), P(b + 1), 0.5);
+    });
+    const tp = lp(P(3), P(4), 0.6);
+    o.thumb_pad_r = off(tp, 0.35);
+    o.thumb_pad_u = off(tp, -0.25);
+    o.thumb_mid = lp(P(2), P(3), 0.5);
+    o.thenar = av(P(2), P(5), P(9));
+    o.hypo = av(P(17), P(0), P(13));
+    o.palm_r = av(P(5), P(9), P(0));
+    o.palm_u = av(P(13), P(17), P(0));
+    o.fw = fw;
+    return o;
+  }
+
+  function nearestCell(x, y, A) {
+    let best = null,
+      bd = 1e9;
+    for (const id of Object.keys(CID)) {
+      if (!A[id]) continue;
+      const d = Math.hypot(A[id].x - x, A[id].y - y);
+      if (d < bd) {
+        bd = d;
+        best = id;
+      }
+    }
+    return bd < (A.fw || 40) * 1.8 ? best : null;
+  }
+
+  /* ─── camera / MediaPipe ─── */
+  const cam = {
+    stream: null,
+    hl: null,
+    raf: null,
+    A: null,
+    dwellId: null,
+    dwellT0: 0,
+    lastBeep: 0,
+    mirrored: true,
+    handLabel: null
+  };
+
+  const HAND_CONNECTIONS = [
+    [0, 1],
+    [1, 2],
+    [2, 3],
+    [3, 4],
+    [0, 5],
+    [5, 6],
+    [6, 7],
+    [7, 8],
+    [0, 9],
+    [9, 10],
+    [10, 11],
+    [11, 12],
+    [0, 13],
+    [13, 14],
+    [14, 15],
+    [15, 16],
+    [0, 17],
+    [17, 18],
+    [18, 19],
+    [19, 20],
+    [5, 9],
+    [9, 13],
+    [13, 17]
+  ];
+
+  async function loadHL() {
+    if (cam.hl) {
+      setSt(t("trackingReady"));
+      return;
+    }
+    setSt("Loading hand model…");
+    try {
+      const m = await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14");
+      const fs = await m.FilesetResolver.forVisionTasks(
+        "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
+      );
+      cam.hl = await m.HandLandmarker.createFromOptions(fs, {
+        baseOptions: {
+          modelAssetPath:
+            "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+          delegate: "GPU"
+        },
+        runningMode: "VIDEO",
+        numHands: 2
+      });
+      setSt(t("trackingReady"));
+    } catch (e) {
+      console.warn(e);
+      setSt("Tracking could not load (network required). Use the cell list manually.");
+    }
+  }
+
+  function setSt(msg) {
+    const el = $("#camst");
+    if (el) el.textContent = msg;
+  }
+
+  /* Classic MediaPipe-style drawing (green skeleton + red dots) */
+  function drawHand(ctx, landmarks, w, h, lineColor, pointColor, thick) {
+    const lw = thick || 3;
+    // Connections (green like Python demos)
+    ctx.lineWidth = lw;
+    ctx.strokeStyle = lineColor || "#00FF7F";
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    HAND_CONNECTIONS.forEach(([a, b]) => {
+      const p1 = landmarks[a], p2 = landmarks[b];
+      ctx.beginPath();
+      ctx.moveTo(p1.x * w, p1.y * h);
+      ctx.lineTo(p2.x * w, p2.y * h);
+      ctx.stroke();
+    });
+    // Landmark points (red)
+    landmarks.forEach((p, i) => {
+      const r = i === 8 ? 7 : i === 0 ? 6 : 4.5;
+      ctx.beginPath();
+      ctx.arc(p.x * w, p.y * h, r, 0, Math.PI * 2);
+      ctx.fillStyle = pointColor || "#FF3030";
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = "#ffffff";
+      ctx.stroke();
+    });
+  }
+
+  function drawOutline(ctx, landmarks, w, h) {
+    // Clear hand silhouette fill + border
+    const order = [0, 1, 2, 3, 4, 8, 12, 16, 20, 19, 18, 17];
+    ctx.beginPath();
+    order.forEach((i, idx) => {
+      const p = landmarks[i];
+      const x = p.x * w, y = p.y * h;
+      if (idx === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.closePath();
+    ctx.fillStyle = "rgba(0, 255, 127, 0.10)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(0, 255, 127, 0.65)";
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+  }
+
+  function loop() {
+    if (!cam.stream) return;
+    const v = $("#vid"),
+      c = $("#cnv");
+    if (!v || !c || v.readyState < 2) {
+      cam.raf = requestAnimationFrame(loop);
+      return;
+    }
+    if (c.width !== v.videoWidth || c.height !== v.videoHeight) {
+      c.width = v.videoWidth;
+      c.height = v.videoHeight;
+    }
+    const x = c.getContext("2d");
+    x.clearRect(0, 0, c.width, c.height);
+    if (cam.mirrored) {
+      x.save();
+      x.scale(-1, 1);
+      x.drawImage(v, -c.width, 0, c.width, c.height);
+      x.restore();
+    } else {
+      x.drawImage(v, 0, 0);
+    }
+
+    if (cam.hl) {
+      try {
+        const r = cam.hl.detectForVideo(v, performance.now());
+        const hs = r.landmarks || [];
+        const handed = r.handednesses || [];
+        if (hs.length) {
+          // Prefer largest hand (patient)
+          let bi = 0,
+            bs = -1;
+          hs.forEach((h, i) => {
+            const sz = Math.hypot(h[5].x - h[17].x, h[5].y - h[17].y);
+            if (sz > bs) {
+              bs = sz;
+              bi = i;
+            }
+          });
+          const h = hs[bi];
+          const label =
+            handed[bi] && handed[bi][0]
+              ? handed[bi][0].categoryName
+              : null;
+          cam.handLabel = label;
+          const badge = $("#handbadge");
+          if (badge) {
+            badge.classList.add("show");
+            badge.textContent =
+              label === "Right"
+                ? t("handRight")
+                : label === "Left"
+                  ? t("handLeft")
+                  : "Hand";
+          }
+
+          // Mirror correction for display coordinates
+          const L = h.map((p) => ({
+            x: cam.mirrored ? 1 - p.x : p.x,
+            y: p.y
+          }));
+          drawOutline(x, L, c.width, c.height);
+          // Patient hand: classic green skeleton + red points (like Python MediaPipe)
+          drawHand(x, L, c.width, c.height, "#00FF7F", "#FF3030", 3.2);
+
+          // Second hand (examiner) if present — amber
+          if (hs.length > 1) {
+            const h2 = hs[1 - bi];
+            const L2 = h2.map((p) => ({
+              x: cam.mirrored ? 1 - p.x : p.x,
+              y: p.y
+            }));
+            drawHand(x, L2, c.width, c.height, "#FFB347", "#FF8C00", 2.4);
+          }
+
+          const px = L.map((p) => ({ x: p.x * c.width, y: p.y * c.height }));
+          cam.A = atlas(px);
+
+          // Highlight current suggested cell
+          const e = S.ex;
+          if (e && e.cur && cam.A[e.cur]) {
+            const q = cam.A[e.cur];
+            x.beginPath();
+            x.arc(q.x, q.y, 14, 0, Math.PI * 2);
+            x.fillStyle = "rgba(245,158,11,0.35)";
+            x.fill();
+            x.strokeStyle = "#f59e0b";
+            x.lineWidth = 3;
+            x.stroke();
+            x.font = "bold " + Math.round(c.width * 0.035) + "px sans-serif";
+            x.lineWidth = 4;
+            x.strokeStyle = "#0b1f33";
+            x.strokeText(CID[e.cur].label, q.x + 16, q.y - 10);
+            x.fillStyle = "#fbbf24";
+            x.fillText(CID[e.cur].label, q.x + 16, q.y - 10);
+          }
+
+          // Dwell on index tip (landmark 8) of largest hand, or second hand tip if present
+          const tipLandmarks = hs.length > 1 ? hs[1 - bi] : h;
+          const tipRaw = tipLandmarks[8];
+          const tip = {
+            x: (cam.mirrored ? 1 - tipRaw.x : tipRaw.x) * c.width,
+            y: tipRaw.y * c.height
+          };
+          const cell = nearestCell(tip.x, tip.y, cam.A);
+          const now = performance.now();
+          if (cell && e && (!e.cells[cell] || e.cur === cell)) {
+            if (cam.dwellId === cell) {
+              const progress = Math.min(1, (now - cam.dwellT0) / 2000);
+              // progress ring
+              x.beginPath();
+              x.arc(tip.x, tip.y, 18, -Math.PI / 2, -Math.PI / 2 + progress * Math.PI * 2);
+              x.strokeStyle = "#14b8a6";
+              x.lineWidth = 4;
+              x.stroke();
+              if (progress >= 1) {
+                if (e.cur !== cell) {
+                  e.cur = cell;
+                  side();
+                  if (now - cam.lastBeep > 800) {
+                    beep("detect");
+                    cam.lastBeep = now;
+                  }
+                }
+                cam.dwellId = null;
+              }
+            } else {
+              cam.dwellId = cell;
+              cam.dwellT0 = now;
+            }
+          } else {
+            cam.dwellId = null;
+          }
+          setSt(
+            (label ? (label === "Right" ? t("handRight") : t("handLeft")) + " · " : "") +
+              t("dwellHint")
+          );
+        } else {
+          cam.A = null;
+          cam.dwellId = null;
+          cam.handLabel = null;
+          const badge = $("#handbadge");
+          if (badge) badge.classList.remove("show");
+          setSt(t("trackingLost"));
+        }
+      } catch (err) {
+        /* ignore frame errors */
+      }
+    }
+    cam.raf = requestAnimationFrame(loop);
+  }
+
+  async function startCam() {
+    ensureAudio();
+    stopCam();
+    try {
+      cam.stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 720 } },
+        audio: false
+      });
+    } catch (e) {
+      try {
+        cam.stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+      } catch (e2) {
+        toast("Camera permission denied or unavailable.");
+        return;
+      }
+    }
+    const v = $("#vid");
+    if (v) {
+      v.srcObject = cam.stream;
+      await v.play().catch(() => {});
+    }
+    await loadHL();
+    loop();
+  }
+
+  function stopCam() {
+    if (cam.raf) cancelAnimationFrame(cam.raf);
+    cam.raf = null;
+    if (cam.stream) {
+      cam.stream.getTracks().forEach((tr) => tr.stop());
+      cam.stream = null;
+    }
+    const v = $("#vid");
+    if (v) v.srcObject = null;
+    cam.A = null;
+    cam.dwellId = null;
+  }
+
+  /* ─── exam logic ─── */
+  function createExam(patient, hand, nerve) {
+    const order = (CORE[nerve] || CORE.median).slice();
+    return {
+      pid: patient.id,
+      hand,
+      nerve,
+      order,
+      extra: [],
+      cur: order[0],
+      cells: {},
+      fl: {},
+      date: today()
+    };
+  }
+
+  function rec(level) {
+    const e = S.ex;
+    if (!e || !e.cur) return;
+    e.cells[e.cur] = { l: level, f: Object.assign({}, e.fl) };
+    e.fl = {};
+    beep("confirm");
+    const all = e.order.concat(e.extra);
+    const i = all.indexOf(e.cur);
+    e.cur = all.slice(i + 1).concat(all.slice(0, i)).find((x) => !e.cells[x]) || null;
+    side();
+    if (!e.cur) toast("All guided sites recorded. You may finish the review.");
+  }
+
+  function finish() {
+    const e = S.ex;
+    if (!e) return;
+    const p = S.pts.find((x) => x.id === e.pid);
+    if (!p) return;
+    p.reviews = p.reviews || [];
+    p.reviews.push({
+      id: uid(),
+      date: e.date,
+      hand: e.hand,
+      nerve: e.nerve,
+      cells: e.cells,
+      createdAt: new Date().toISOString()
+    });
+    p.next = today();
+    save();
+    S.ex = null;
+    go("pat", p.id);
+    toast("Review saved locally.");
+  }
+
+  function side() {
+    if (S.v === "exam") render();
+  }
+
+  /* ─── views ─── */
+  function go(v, pid) {
+    stopCam();
+    S.v = v;
+    if (pid) S.pid = pid;
+    render();
+  }
+
+  function render() {
+    document.documentElement.lang = lang === "ar" ? "ar" : "en";
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.body.dir = lang === "ar" ? "rtl" : "ltr";
+    $("#brand-text").textContent = t("brand");
+    $("#nav-home").textContent = t("home");
+    $("#nav-list").textContent = t("patients");
+    $("#strip").textContent = t("strip");
+    document.querySelectorAll("nav [data-go]").forEach((b) =>
+      b.classList.toggle(
+        "on",
+        (b.dataset.go === "home" && S.v === "home") ||
+          (b.dataset.go === "list" && ["list", "new", "pat", "exam"].includes(S.v))
+      )
+    );
+    const app = $("#app");
+    if (S.v === "home") app.innerHTML = V.home();
+    else if (S.v === "list") app.innerHTML = V.list();
+    else if (S.v === "new") app.innerHTML = V.new();
+    else if (S.v === "pat") app.innerHTML = V.pat();
+    else if (S.v === "exam") app.innerHTML = V.exam();
+    bind();
+  }
+
+  const V = {};
+  V.home = () => {
+    return (
+      `<section class="hero"><div class="wrap">
+      <div>
+        <h1>${t("brand")}</h1>
+        <p>Browser-based documentation of hand sensation after nerve repair. Guided sites for median and ulnar territories, visit-to-visit comparison, and optional camera-assisted location.</p>
+        <div class="row" style="margin-top:18px">
+          <button class="p" data-go="list">${t("patients")}</button>
+          <button data-go="new">New patient file</button>
+        </div>
+      </div>
+      <div class="card" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:#ecfdf5">
+        <h3 style="color:#99f6e4">How a visit works</h3>
+        <ol class="steps" style="margin:0">
+          <li style="background:rgba(0,0,0,.2);border-color:rgba(255,255,255,.1)"><b>Set up</b><br><span class="muted" style="color:#a7f3d0">Device above open palm. Choose nerve.</span></li>
+          <li style="background:rgba(0,0,0,.2);border-color:rgba(255,255,255,.1)"><b>Locate</b><br><span class="muted" style="color:#a7f3d0">Hold tip near site 2 s or pick from list.</span></li>
+          <li style="background:rgba(0,0,0,.2);border-color:rgba(255,255,255,.1)"><b>Grade</b><br><span class="muted" style="color:#a7f3d0">Not felt · Reduced · Normal + flags.</span></li>
+          <li style="background:rgba(0,0,0,.2);border-color:rgba(255,255,255,.1)"><b>Compare</b><br><span class="muted" style="color:#a7f3d0">Per-site change vs prior review.</span></li>
+        </ol>
+      </div>
+    </div></section>
+    <div class="wrap" style="padding-top:28px;padding-bottom:20px">
+      <div class="disclaimer">${t("disclaimer")}</div>
+      <div class="grid">
+        <div class="card tile"><b>${S.pts.length}</b><span>Patient files (local)</span></div>
+        <div class="card tile"><b>11 + 7</b><span>Guided median / ulnar sites</span></div>
+        <div class="card tile"><b>SWM-ready</b><span>Protocol labels preserved</span></div>
+      </div>
+      <h2 style="margin-top:28px">Clinical responsibility</h2>
+      <p class="muted">Validated bedside methods (e.g. Semmes-Weinstein monofilaments, two-point discrimination) remain the reference. This software does not replace them. Colour legends reflect examiner-entered grades only. Longitudinal comparison is limited to matching anatomical sites and compatible protocols.</p>
+    </div>`
+    );
+  };
+
+  V.list = () => {
+    const q = (S.q || "").trim().toLowerCase();
+    const L = S.pts
+      .filter(
+        (p) =>
+          !q ||
+          (p.name || "").toLowerCase().includes(q) ||
+          (p.code || "").toLowerCase().includes(q)
+      )
+      .sort((a, b) => (a.next || "9").localeCompare(b.next || "9"));
+    return (
+      `<div class="wrap" style="padding-top:20px">
+      <div class="row" style="margin-bottom:14px">
+        <h2 style="margin:0;flex:1">Patient files</h2>
+        <button class="p" data-go="new">New file</button>
+        <button id="exp">Export backup</button>
+        <label class="muted" style="margin:0">Import <input type="file" id="imp" accept="application/json" style="display:inline;width:auto;min-height:0;padding:4px"></label>
+      </div>
+      <input id="q" placeholder="Search name or ID…" value="${esc(S.q || "")}" style="margin-bottom:12px;max-width:360px">
+      <div class="card" style="padding:0;overflow:auto">
+        <table>
+          <tr><th>Patient</th><th>ID</th><th>Hospital</th><th>Nerve</th><th>Reviews</th><th>Next</th><th></th></tr>
+          ${
+            L.length
+              ? L.map((p) => {
+                  const n = p.next;
+                  const badge =
+                    n && n < today()
+                      ? '<span class="pill late">overdue</span>'
+                      : n === today()
+                        ? '<span class="pill now">today</span>'
+                        : "";
+                  return `<tr>
+              <td>${esc(p.name || "—")}</td>
+              <td><bdi>${esc(p.code)}</bdi></td>
+              <td>${esc(p.hosp || "—")}</td>
+              <td>${esc(p.nerve || "—")}</td>
+              <td>${(p.reviews || []).length}</td>
+              <td>${esc(n || "—")} ${badge}</td>
+              <td><button data-open="${p.id}">Open</button></td>
+            </tr>`;
+                }).join("")
+              : '<tr><td colspan="7" class="muted" style="padding:24px;text-align:center">No files yet. Create a new patient file (use fictional data only).</td></tr>'
+          }
+        </table>
+      </div>
+    </div>`
+    );
+  };
+
+  V.new = () => {
+    const f = (i, l, t, v) =>
+      `<div><label for="${i}">${l}</label><input id="${i}" type="${t || "text"}" value="${esc(v || "")}"></div>`;
+    return (
+      `<div class="wrap" style="padding-top:20px;max-width:640px">
+      <h2>New patient file</h2>
+      <div class="disclaimer">Enter fictional identifiers only for this prototype.</div>
+      <div class="card">
+        <div class="f">
+          ${f("hosp", "Hospital / clinic")}
+          ${f("doc", "Attending / examiner")}
+          ${f("name", "Full name (fictional)")}
+          ${f("code", "ID / code")}
+          ${f("yob", "Year of birth", "number")}
+          <div><label for="nerve">Injured nerve</label>
+            <select id="nerve"><option value="median">Median</option><option value="ulnar">Ulnar</option><option value="both">Both / mixed</option></select>
+          </div>
+          ${f("injury", "Injury / surgery date", "date")}
+        </div>
+        <div class="row" style="margin-top:16px">
+          <button class="p" id="savep">Save file</button>
+          <button data-go="list">Cancel</button>
+        </div>
+      </div>
+    </div>`
+    );
+  };
+
+  V.pat = () => {
+    const p = S.pts.find((x) => x.id === S.pid);
+    if (!p) return `<div class="wrap"><p>File not found.</p><button data-go="list">Back</button></div>`;
+    const rs = (p.reviews || []).slice().sort((a, b) => a.date.localeCompare(b.date));
+    const last = rs[rs.length - 1];
+    return (
+      `<div class="wrap" style="padding-top:16px">
+      <div class="row noprint" style="margin-bottom:8px">
+        <button data-go="list">← Back</button>
+        <span style="flex:1"></span>
+        <button id="prt">Print report</button>
+        <button class="d" id="delp">Delete file</button>
+      </div>
+      <div class="card">
+        <h2 style="margin:0">${esc(p.name || p.code)}</h2>
+        <p class="muted">ID <bdi>${esc(p.code)}</bdi> · ${esc(p.hosp || "—")} · Nerve: ${esc(p.nerve || "—")}</p>
+        <p class="muted">Injury / surgery: ${esc(p.injury || "—")} · Examiner: ${esc(p.doc || "—")}</p>
+      </div>
+      <div class="row noprint" style="margin:16px 0">
+        <button class="p" id="newrev">${t("startExam")}</button>
+      </div>
+      <h3>Reviews</h3>
+      ${
+        rs.length
+          ? `<div class="card" style="padding:0;overflow:auto"><table>
+          <tr><th>Date</th><th>Hand</th><th>Sites graded</th><th></th></tr>
+          ${rs
+            .map(
+              (r) =>
+                `<tr><td>${esc(r.date)}</td><td>${r.hand === "R" ? t("handRight") : t("handLeft")}</td><td>${Object.keys(r.cells || {}).length}</td><td class="muted">${esc(r.nerve || "")}</td></tr>`
+            )
+            .join("")}
+        </table></div>`
+          : `<p class="muted">No reviews yet.</p>`
+      }
+      ${
+        last
+          ? `<h3 style="margin-top:20px">Last review map</h3>
+        <div class="card"><div class="site-map">${Object.keys(CID)
+          .map((id) => {
+            const c = last.cells[id];
+            const bg = c ? COL[c.l] : "transparent";
+            return `<span style="${c ? "background:" + bg + ";color:#fff;border-color:transparent" : ""}">${esc(CID[id].label)}</span>`;
+          })
+          .join("")}</div>
+        <p class="muted" style="margin-top:10px">Red = not felt · Amber = reduced · Green = normal. Examiner-entered only.</p></div>`
+          : ""
+      }
+    </div>`
+    );
+  };
+
+  V.exam = () => {
+    const e = S.ex;
+    const p = S.pts.find((x) => x.id === e.pid);
+    if (!e || !p) return "";
+    const all = e.order.concat(e.extra);
+    const done = Object.keys(e.cells).length;
+    const pct = Math.round((done / all.length) * 100);
+    return (
+      `<div class="wrap" style="padding-top:12px;padding-bottom:30px">
+      <div class="row" style="margin-bottom:10px">
+        <h2 style="margin:0;flex:1">Guided exam · ${esc(p.code)} · ${e.hand === "R" ? t("handRight") : t("handLeft")}</h2>
+        <button id="xcancel">${t("cancel")}</button>
+        <button class="p" id="xfin">${t("finish")}</button>
+      </div>
+      <div class="progress-bar"><i style="width:${pct}%"></i></div>
+      <p class="muted">${t("progress")}: ${done} / ${all.length}</p>
+      <div class="exam">
+        <div>
+          <div class="cam-box">
+            <video id="vid" playsinline muted></video>
+            <canvas id="cnv"></canvas>
+            <div class="hand-badge" id="handbadge"></div>
+            <div class="cam-status" id="camst">Camera off. Open camera or select sites from the list.</div>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <button class="p" id="cam">${t("camera")}</button>
+            <button id="stopc">${t("stopCam")}</button>
+            <label class="muted" style="display:flex;align-items:center;gap:6px;margin:0">
+              <input type="checkbox" id="mirror" ${cam.mirrored ? "checked" : ""} style="width:auto"> Mirror
+            </label>
+          </div>
+          <div class="disclaimer" style="margin-top:12px">${t("disclaimer")}</div>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">${e.cur ? esc(CID[e.cur].label) : "All guided sites done"}</h3>
+          ${
+            e.cur
+              ? `<p class="muted">Suggested territory: <strong>${esc(CID[e.cur].t)}</strong></p>
+            <div class="lv">
+              <button class="l0" data-lv="0">${t("notFelt")}</button>
+              <button class="l1" data-lv="1">${t("reduced")}</button>
+              <button class="l2" data-lv="2">${t("normal")}</button>
+            </div>
+            <div class="row" style="margin:10px 0">
+              <span class="chip ${e.fl.u ? "on" : ""}" data-fl="u" role="button" tabindex="0">${t("uncertain")}</span>
+              <span class="chip ${e.fl.p ? "on" : ""}" data-fl="p" role="button" tabindex="0">${t("painFlag")}</span>
+              <span class="chip ${e.fl.d ? "on" : ""}" data-fl="d" role="button" tabindex="0">Discordant</span>
+            </div>`
+              : `<p class="muted">Press Finish review to save.</p>`
+          }
+          <div class="cl">
+            ${all
+              .map((id) => {
+                const cell = e.cells[id];
+                return `<div data-sel="${id}" class="${id === e.cur ? "cur" : ""}">
+                <span class="dot" style="background:${cell ? COL[cell.l] : "#cbd5e1"}"></span>
+                ${esc(CID[id].label)}
+              </div>`;
+              })
+              .join("")}
+          </div>
+        </div>
+      </div>
+    </div>`
+    );
+  };
+
+  function bind() {
+    document.querySelectorAll("[data-go]").forEach((b) =>
+      b.addEventListener("click", () => go(b.dataset.go))
+    );
+    document.querySelectorAll("[data-open]").forEach((b) =>
+      b.addEventListener("click", () => go("pat", b.dataset.open))
+    );
+    const savep = $("#savep");
+    if (savep)
+      savep.onclick = () => {
+        const code = ($("#code")?.value || "").trim();
+        if (!code) {
+          toast("ID is required.");
+          return;
+        }
+        const rec = {
+          id: uid(),
+          code,
+          name: ($("#name")?.value || "").trim(),
+          hosp: ($("#hosp")?.value || "").trim(),
+          doc: ($("#doc")?.value || "").trim(),
+          yob: ($("#yob")?.value || "").trim(),
+          nerve: $("#nerve")?.value || "median",
+          injury: $("#injury")?.value || "",
+          reviews: [],
+          next: today()
+        };
+        S.pts.push(rec);
+        save();
+        go("pat", rec.id);
+        toast("File created (local only).");
+      };
+    const newrev = $("#newrev");
+    if (newrev)
+      newrev.onclick = () => {
+        const p = S.pts.find((x) => x.id === S.pid);
+        if (!p) return;
+        const hand = confirm("Right hand?\nOK = Right · Cancel = Left") ? "R" : "L";
+        const nerve = p.nerve === "ulnar" ? "ulnar" : "median";
+        S.ex = createExam(p, hand, nerve);
+        go("exam");
+      };
+    const camBtn = $("#cam");
+    if (camBtn) camBtn.onclick = () => startCam();
+    const stopc = $("#stopc");
+    if (stopc) stopc.onclick = () => stopCam();
+    const mirror = $("#mirror");
+    if (mirror)
+      mirror.onchange = () => {
+        cam.mirrored = mirror.checked;
+      };
+    const xcancel = $("#xcancel");
+    if (xcancel)
+      xcancel.onclick = () => {
+        stopCam();
+        S.ex = null;
+        go("pat", S.pid);
+      };
+    const xfin = $("#xfin");
+    if (xfin) xfin.onclick = () => finish();
+    document.querySelectorAll("[data-lv]").forEach((b) =>
+      b.addEventListener("click", () => rec(+b.dataset.lv))
+    );
+    document.querySelectorAll("[data-fl]").forEach((b) =>
+      b.addEventListener("click", () => {
+        if (!S.ex) return;
+        S.ex.fl[b.dataset.fl] = !S.ex.fl[b.dataset.fl];
+        side();
+      })
+    );
+    document.querySelectorAll("[data-sel]").forEach((b) =>
+      b.addEventListener("click", () => {
+        if (!S.ex) return;
+        S.ex.cur = b.dataset.sel;
+        side();
+      })
+    );
+    const delp = $("#delp");
+    if (delp)
+      delp.onclick = () => {
+        if (!delp.dataset.c) {
+          delp.dataset.c = "1";
+          delp.textContent = "Press again to confirm delete";
+          return;
+        }
+        S.pts = S.pts.filter((p) => p.id !== S.pid);
+        save();
+        go("list");
+      };
+    const prt = $("#prt");
+    if (prt) prt.onclick = () => window.print();
+    const exp = $("#exp");
+    if (exp)
+      exp.onclick = () => {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(S.pts, null, 2)], { type: "application/json" }));
+        a.download = "nerve-recovery-map-backup.json";
+        a.click();
+      };
+    const imp = $("#imp");
+    if (imp)
+      imp.onchange = () => {
+        const f = imp.files?.[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try {
+            const a = JSON.parse(r.result);
+            a.forEach((o) => {
+              if (o && o.id && o.code && !S.pts.find((p) => p.id === o.id)) S.pts.push(o);
+            });
+            save();
+            render();
+            toast("Backup imported.");
+          } catch (x) {
+            toast("Invalid backup file.");
+          }
+        };
+        r.readAsText(f);
+      };
+    const q = $("#q");
+    if (q)
+      q.oninput = () => {
+        S.q = q.value;
+        const rows = q.closest(".wrap")?.querySelector("table");
+        if (rows) render();
+      };
+  }
+
+  /* nav language / theme */
+  $("#lang-toggle").onclick = () => {
+    lang = lang === "en" ? "ar" : "en";
+    localStorage.setItem("nrm_lang", lang);
+    render();
+  };
+  $("#theme-toggle").onclick = () => {
+    const d = document.documentElement;
+    const next = d.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    d.setAttribute("data-theme", next === "dark" ? "dark" : "");
+    localStorage.setItem("nrm_theme", next);
+  };
+  if (localStorage.getItem("nrm_theme") === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopCam();
+  });
+  window.addEventListener("pagehide", () => stopCam());
+
+  render();
+})();
+</script>
+</body>
+</html>
